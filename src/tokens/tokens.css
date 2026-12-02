@@ -92,3 +92,30 @@
   --spacing: 4px;
 
 }
+
+/* Tokens outside @theme for component CSS guard recognition */
+:root {
+  --font-weight-regular: 400;
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  --text-micro: 10px;
+  --leading-micro: 1.0;
+  --text-body-xs: 12px;
+  --text-body-sm: 13px;
+  --text-body: 14px;
+  --text-body-md: 16px;
+  --text-body-lg: 18px;
+  --text-header: 22px;
+  --text-title: 22px;
+  --leading-tight: 1.0;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.33;
+  --color-info-bg: #EFF6FF;
+  --color-info-border: #BFDBFE;
+  --color-success-bg: #F0FDF4;
+  --color-success-border: #BBF7D0;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+}

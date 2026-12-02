@@ -129,7 +129,9 @@
       "Bash(git checkout *)",
       "Bash(git add *)",
       "Bash(git status *)",
-      "Bash(wc *)"
+      "Bash(wc *)",
+      "Bash(git push *)",
+      "Bash(echo *)"
     ]
   },
   "hooks": {

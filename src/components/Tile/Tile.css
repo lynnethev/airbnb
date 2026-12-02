@@ -148,7 +148,7 @@
 .ds-tile--property .ds-tile__title,
 .ds-tile--sleepArea .ds-tile__title {
   font-size: var(--text-body-2);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold, 590);
   color: var(--color-text);
 }
 

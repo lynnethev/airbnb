@@ -115,7 +115,7 @@
 .ds-tabs--pill .ds-tabs__tab[aria-selected="true"] {
   background: var(--color-surface-raised);
   color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold, 590);
   box-shadow: var(--shadow-sm);
 }
 

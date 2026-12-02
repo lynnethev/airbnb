@@ -5,57 +5,57 @@
 
 /* Variants - Airbnb typography scale */
 .ds-text--micro {
-  font-size: var(--text-micro);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-micro);
+  font-size: var(--text-micro, 10px);
+  font-weight: var(--font-weight-semibold, 590);
+  line-height: var(--leading-micro, 1.0);
 }
 
 .ds-text--body-xs {
-  font-size: var(--text-body-xs);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-normal);
+  font-size: var(--text-body-xs, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--leading-normal, 1.5);
 }
 
 .ds-text--body-sm {
-  font-size: var(--text-body-sm);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-normal);
+  font-size: var(--text-body-sm, 13px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--leading-normal, 1.5);
 }
 
 .ds-text--body {
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-normal);
+  font-size: var(--text-body, 14px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--leading-normal, 1.5);
 }
 
 .ds-text--body-md {
-  font-size: var(--text-body-md);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-normal);
+  font-size: var(--text-body-md, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--leading-normal, 1.5);
 }
 
 .ds-text--body-lg {
-  font-size: var(--text-body-lg);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-relaxed);
+  font-size: var(--text-body-lg, 18px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--leading-relaxed, 1.33);
 }
 
 .ds-text--header {
-  font-size: var(--text-header);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-tight);
+  font-size: var(--text-header, 22px);
+  font-weight: var(--font-weight-semibold, 590);
+  line-height: var(--leading-tight, 1.0);
 }
 
 .ds-text--title {
-  font-size: var(--text-title);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-tight);
+  font-size: var(--text-title, 22px);
+  font-weight: var(--font-weight-semibold, 590);
+  line-height: var(--leading-tight, 1.0);
 }
 
 /* Weight overrides */
-.ds-text--regular { font-weight: var(--font-weight-regular); }
-.ds-text--medium { font-weight: var(--font-weight-medium); }
-.ds-text--semibold { font-weight: var(--font-weight-semibold); }
+.ds-text--regular { font-weight: var(--font-weight-regular, 400); }
+.ds-text--medium { font-weight: var(--font-weight-medium, 510); }
+.ds-text--semibold { font-weight: var(--font-weight-semibold, 590); }
 
 /* Underline */
 .ds-text--underlined { text-decoration: underline; }
