@@ -2,8 +2,15 @@
    기준선: Dropdown (core)
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, userEvent, within } from "@storybook/test";
 import { Dropdown } from "./Dropdown";
+
+const sampleItems = [
+  { value: "figma", label: "Figma" },
+  { value: "tokens", label: "Design tokens" },
+  { value: "storybook", label: "Storybook" },
+  { value: "codeconnect", label: "Code Connect" },
+];
 
 const meta = {
   title: "Components/Dropdown",
@@ -13,7 +20,7 @@ const meta = {
     layout: "centered",
     docs: { story: { inline: false, iframeHeight: 560 } },
   },
-  args: { label: "Design system", items: [{"value":"figma","label":"Figma"},{"value":"tokens","label":"Design tokens"},{"value":"storybook","label":"Storybook"},{"value":"codeconnect","label":"Code Connect"}], type: "default", size: "md", disabled: false, invalid: false },
+  args: { label: "Design system", items: sampleItems, type: "default", size: "md", disabled: false, invalid: false },
   argTypes: {
     type: { control: "inline-radio", options: ["default", "inline"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
@@ -40,7 +47,35 @@ export const Inline: Story = {
 
 export const Disabled: Story = { args: { disabled: true } };
 
-export const Invalid: Story = { args: { invalid: true } };
+export const Invalid: Story = {
+  args: { invalid: true, helperText: "Please select an option" },
+};
+
+export const WithHelperText: Story = {
+  args: { helperText: "Choose your preferred design tool" },
+};
+
+export const WithDisabledOptions: Story = {
+  args: {
+    items: [
+      { value: "figma", label: "Figma" },
+      { value: "tokens", label: "Design tokens", disabled: true },
+      { value: "storybook", label: "Storybook" },
+      { value: "codeconnect", label: "Code Connect", disabled: true },
+    ],
+  },
+};
+
+/** Open state — click the trigger to see the dropdown list */
+export const Open: Story = {
+  args: { type: "default" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.click(trigger);
+  },
+  parameters: { docs: { story: { inline: false, iframeHeight: 400 } } },
+};
 
 /** Every Figma variant side by side, to compare with Figma — Type × Size. */
 export const Matrix: Story = {

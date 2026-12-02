@@ -1,0 +1,156 @@
+/* ── Page layout (shared) ── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.brand-link {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nav-logo__img {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+}
+
+.page__footer {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 80px;
+  border-top: var(--border-width-thin) solid var(--color-border);
+  box-sizing: border-box;
+}
+
+/* ── About ── */
+.about__main {
+  flex: 1;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 80px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .about__main {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .page__footer {
+    padding: 24px;
+  }
+}
+
+/* ── Side Panel ── */
+.side-panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  animation: side-panel-overlay-in 0.3s ease;
+}
+
+@keyframes side-panel-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.side-panel {
+  width: 320px;
+  max-width: 90vw;
+  height: 100vh;
+  background: #F6475F;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  position: relative;
+  animation: side-panel-slide-in 0.3s ease;
+  overflow-y: auto;
+}
+
+@keyframes side-panel-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.side-panel__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #FFFFFF;
+  transition: opacity 0.2s ease;
+}
+
+.side-panel__close:hover {
+  opacity: 0.7;
+}
+
+.side-panel__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.side-panel__link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  text-decoration: none;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.side-panel__link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.side-panel__link svg {
+  flex-shrink: 0;
+}
+
+.side-panel__link--logout {
+  color: #FFFFFF;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}

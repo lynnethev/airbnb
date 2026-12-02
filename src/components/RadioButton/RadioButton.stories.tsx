@@ -11,6 +11,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    docs: { description: { component: "A radio button for choosing one option from a set. Matches Figma radio button styles with horizontal and vertical orientations." } },
   },
   args: { label: "Stack to generate", items: [{"value":"css","label":"Plain CSS"},{"value":"css-modules","label":"CSS Modules"},{"value":"tailwind","label":"Tailwind"},{"value":"shadcn","label":"shadcn/ui"}], defaultSelected: "css", orientation: "horizontal" },
   argTypes: {
@@ -34,16 +35,58 @@ export const Vertical: Story = {
   args: { orientation: "vertical" },
 };
 
-/** Every Figma variant side by side, to compare with Figma — Orientation. */
+export const SingleRadio: Story = {
+  name: "Single",
+  args: { label: "Accept terms", items: undefined },
+};
+
+export const DisabledGroup: Story = {
+  args: { disabled: true, orientation: "vertical" },
+};
+
+export const WithDisabledOption: Story = {
+  args: {
+    orientation: "vertical",
+    items: [
+      { value: "css", label: "Plain CSS" },
+      { value: "css-modules", label: "CSS Modules", disabled: true },
+      { value: "tailwind", label: "Tailwind" },
+      { value: "shadcn", label: "shadcn/ui" },
+    ],
+  },
+};
+
+/** All states side by side for Figma comparison */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["horizontal","vertical"] as const).map((orientation) => (
-        <div key={orientation} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <RadioButton {...args} orientation={orientation} />
-        </div>
-      ))}
+  render: () => (
+    <div style={{ display: "flex", gap: 48, flexWrap: "wrap" }}>
+      <div>
+        <p style={{ fontSize: 12, color: "#717171", marginBottom: 8 }}>Horizontal</p>
+        <RadioButton
+          label="Choose framework"
+          orientation="horizontal"
+          items={[
+            { value: "react", label: "React" },
+            { value: "vue", label: "Vue" },
+            { value: "svelte", label: "Svelte" },
+          ]}
+          defaultSelected="react"
+        />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, color: "#717171", marginBottom: 8 }}>Vertical</p>
+        <RadioButton
+          label="Choose framework"
+          orientation="vertical"
+          items={[
+            { value: "react", label: "React" },
+            { value: "vue", label: "Vue" },
+            { value: "svelte", label: "Svelte" },
+          ]}
+          defaultSelected="react"
+        />
+      </div>
     </div>
   ),
 };

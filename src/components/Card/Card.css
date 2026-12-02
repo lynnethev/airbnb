@@ -1,18 +1,87 @@
-/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
-/* 표면색(surface)이 배경색(bg)과 같을 수 있으므로 경계는 테두리·그림자로 만든다. */
+/* Card — semantic/layout tokens only */
 .ds-card {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 4);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-size: var(--text-body-2);
   line-height: var(--leading-normal);
   background: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
   color: var(--color-text);
+  overflow: hidden;
+  transition: box-shadow var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-card--default {
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 4);
+}
+
+.ds-card--compact {
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 3);
+}
+
+.ds-card--image,
+.ds-card--horizontal {
+  gap: 0;
+  padding: 0;
+}
+
+.ds-card--horizontal {
+  flex-direction: row;
+}
+
+.ds-card__image-wrapper {
+  overflow: hidden;
+}
+
+.ds-card--image .ds-card__image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.ds-card--horizontal .ds-card__image-wrapper {
+  width: 40%;
+  min-height: calc(var(--spacing) * 32);
+  flex: none;
+}
+
+.ds-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ds-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 4);
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-card--compact .ds-card__body {
+  padding: calc(var(--spacing) * 3);
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-card--clickable {
+  cursor: pointer;
+}
+
+.ds-card--clickable:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.ds-card--clickable:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
 }
 
 .ds-card:focus-visible {

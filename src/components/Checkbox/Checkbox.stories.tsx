@@ -11,6 +11,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    docs: { description: { component: "A checkbox for turning one option on or off. Matches Figma checkbox styles with default, indeterminate, invalid, and disabled states." } },
   },
   args: { label: "Apply reviewed tokens only", indeterminate: false, invalid: false },
   argTypes: {
@@ -30,9 +31,40 @@ export const Default: Story = {
   },
 };
 
-export const Indeterminate: Story = { args: { indeterminate: true } };
+export const Checked: Story = {
+  args: { defaultChecked: true, label: "Include cleaning fee" },
+};
 
-export const Invalid: Story = { args: { invalid: true } };
+export const Indeterminate: Story = {
+  args: { indeterminate: true, label: "Select dates" },
+};
+
+export const Invalid: Story = {
+  args: { invalid: true, label: "You must accept the terms" },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, label: "Unavailable option" },
+};
+
+export const DisabledChecked: Story = {
+  args: { disabled: true, defaultChecked: true, label: "Locked selection" },
+};
+
+/** All states side by side for Figma comparison */
+export const Matrix: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <Checkbox label="Default (unchecked)" />
+      <Checkbox defaultChecked label="Checked" />
+      <Checkbox indeterminate label="Indeterminate" />
+      <Checkbox invalid label="Invalid" />
+      <Checkbox disabled label="Disabled" />
+      <Checkbox disabled defaultChecked label="Disabled checked" />
+    </div>
+  ),
+};
 
 /* Figma 의 State variant(hover, focus)는 prop 이 아니다.
    코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.

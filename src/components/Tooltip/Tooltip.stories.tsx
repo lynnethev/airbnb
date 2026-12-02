@@ -24,37 +24,51 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Top: Story = {
-  args: { align: "top" },
+  args: { align: "top", label: "Tooltip on top", children: "Hover me" },
   play: async ({ canvasElement }) => {
-    // document.body 로 렌더되므로 canvasElement 안에서는 찾을 수 없다.
-    const canvas = within(document.body);
     void canvasElement;
+    const canvas = within(document.body);
     await expect(canvas.getByTestId("ds-tooltip")).toBeInTheDocument();
   },
 };
 
 export const Bottom: Story = {
-  args: { align: "bottom" },
+  args: { align: "bottom", label: "Tooltip on bottom", children: "Hover me" },
 };
 
 export const Left: Story = {
-  args: { align: "left" },
+  args: { align: "left", label: "Tooltip on left", children: "Hover me" },
 };
 
 export const Right: Story = {
-  args: { align: "right" },
+  args: { align: "right", label: "Tooltip on right", children: "Hover me" },
 };
 
-/** Every Figma variant side by side, to compare with Figma — Align. */
-export const Matrix: Story = {
-  parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["top","bottom","left","right"] as const).map((align) => (
-        <div key={align} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <Tooltip {...args} align={align} />
-        </div>
-      ))}
+export const LongContent: Story = {
+  args: {
+    align: "top",
+    label: "This is a longer tooltip that explains a concept in more detail. It wraps naturally.",
+    children: "Hover for details",
+  },
+};
+
+/** All positions side by side for Figma comparison */
+export const AllPositions: Story = {
+  parameters: { controls: { disable: true }, layout: "padded" },
+  render: () => (
+    <div style={{ display: "flex", gap: 48, justifyContent: "center", padding: 60 }}>
+      <Tooltip align="top" label="Top tooltip">
+        Top
+      </Tooltip>
+      <Tooltip align="bottom" label="Bottom tooltip">
+        Bottom
+      </Tooltip>
+      <Tooltip align="left" label="Left tooltip">
+        Left
+      </Tooltip>
+      <Tooltip align="right" label="Right tooltip">
+        Right
+      </Tooltip>
     </div>
   ),
 };

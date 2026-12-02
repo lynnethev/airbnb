@@ -3,8 +3,9 @@ import type { ReactNode, Ref } from "react";
 import "./Text.css";
 
 export type TextAs = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-export type TextVariant = "body" | "body-sm" | "title";
+export type TextVariant = "micro" | "body-xs" | "body-sm" | "body" | "body-md" | "body-lg" | "header" | "title";
 export type TextTone = "default" | "secondary";
+export type TextWeight = "regular" | "medium" | "semibold";
 
 export interface TextProps {
   /** The text to show. Give headings meaningful text. */
@@ -15,21 +16,28 @@ export interface TextProps {
   variant?: TextVariant;
   /** Semantic color of the text. */
   tone?: TextTone;
+  /** Font weight override. */
+  weight?: TextWeight;
+  /** Whether to underline the text. */
+  underlined?: boolean;
   id?: string;
   lang?: string;
   dir?: "ltr" | "rtl" | "auto";
 }
 
-/** Single source for static text and native headings. Starter spec Text revision 2. */
+/** Single source for static text and native headings. Airbnb typography system. */
 export const Text = forwardRef<HTMLElement, TextProps>(function Text(
-  { children, as = "span", variant = "body", tone = "default", id, lang, dir },
+  { children, as = "span", variant = "body", tone = "default", weight, underlined = false, id, lang, dir },
   ref,
 ) {
   const Tag = as;
-  // 공개 ref는 HTMLElement다. 닫힌 태그 집합은 모두 네이티브 HTMLElement다.
+  const weightClass = weight ? `ds-text--${weight}` : "";
+  const underlinedClass = underlined ? "ds-text--underlined" : "";
+  
   return (
     <Tag ref={ref as Ref<HTMLParagraphElement>} id={id} lang={lang} dir={dir}
-      className={`ds-text ds-text--${variant} ds-text--${tone}`} data-testid="ds-text">
+      className={`ds-text ds-text--${variant} ds-text--${tone} ${weightClass} ${underlinedClass}`.trim()}
+      data-testid="ds-text">
       {children}
     </Tag>
   );

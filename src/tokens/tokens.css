@@ -53,23 +53,35 @@
   --duration-fast: 150ms;  /* synthesized 0.30 */
   --duration-normal: 250ms;  /* synthesized 0.30 */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);  /* synthesized 0.30 */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;  /* synthesized 0.30 */
-  --font-type-body-copy-12pt-regular: "SF Pro", var(--font-sans);
-  --font-type-body-copy-18pt-semibold: "SF Pro", var(--font-sans);
-  --text-body-1: 16px;  /* synthesized 0.30 */
-  --text-body-2: 14px;  /* synthesized 0.30 */
-  --text-title: 20px;  /* synthesized 0.30 */
-  --text-type-body-copy-12pt-regular: 12px;
-  --text-type-body-copy-18pt-semibold: 18px;
-  --font-weight-bold: 700;  /* synthesized 0.30 */
-  --font-weight-medium: 500;  /* synthesized 0.30 */
-  --font-weight-regular: 400;  /* synthesized 0.30 */
-  --font-weight-type-body-copy-12pt-regular: 400;
-  --font-weight-type-body-copy-18pt-semibold: 590;
-  --tracking-type-body-copy-12pt-regular: 0px;
-  --tracking-type-body-copy-18pt-semibold: 0px;
-  --leading-normal: 1.5;  /* synthesized 0.30 */
-  --leading-tight: 1.25;  /* synthesized 0.30 */
+  /* ── Typography — Airbnb text styles from Figma. ── */
+  --font-sans: "SF Pro", system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  
+  /* Micro text */
+  --text-micro: 10px;
+  --leading-micro: 1.0;
+  
+  /* Body text sizes */
+  --text-body-xs: 12px;
+  --text-body-sm: 13px;
+  --text-body: 14px;
+  --text-body-md: 16px;
+  --text-body-lg: 18px;
+  
+  /* Header sizes */
+  --text-header: 22px;
+  --text-title: 22px;
+  
+  /* Line heights */
+  --leading-tight: 1.0;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.33;
+  
+  /* Legacy aliases for backward compatibility */
+  --text-body-1: var(--text-body-md);
+  --text-body-2: var(--text-body);
   --radius-full: 9999px;  /* synthesized 0.30 */
   --radius-lg: 12px;
   --radius-md: 8px;

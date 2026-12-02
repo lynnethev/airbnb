@@ -1,0 +1,98 @@
+/* Chips — semantic/layout tokens only */
+.ds-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.ds-chips:hover:not(:disabled) {
+  background: var(--color-bg);
+  border-color: var(--color-border-strong);
+}
+
+.ds-chips:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-chips:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Selected state */
+.ds-chips--selected {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-surface-raised);
+}
+
+.ds-chips--selected:hover:not(:disabled) {
+  background: var(--color-shade-02);
+  border-color: var(--color-shade-02);
+}
+
+/* Size variants */
+.ds-chips--sm {
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  font-size: var(--text-type-body-copy-12pt-regular);
+}
+
+.ds-chips--md {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+}
+
+/* Map chip variant */
+.ds-chips--map {
+  border-radius: var(--radius-full);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-chips--map:hover:not(:disabled) {
+  box-shadow: var(--shadow-md);
+}
+
+.ds-chips--map.ds-chips--selected {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
+/* Icon */
+.ds-chips__icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* Remove button */
+.ds-chips__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(var(--spacing) * 0.5);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.ds-chips__remove:hover {
+  opacity: 1;
+}

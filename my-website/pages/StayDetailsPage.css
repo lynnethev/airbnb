@@ -1,0 +1,89 @@
+/* ── Page layout (shared) ── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.brand-link {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.page__footer {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 80px;
+  border-top: var(--border-width-thin) solid var(--color-border);
+  box-sizing: border-box;
+}
+
+/* ── Stay detail ── */
+.stay-detail__main {
+  flex: 1;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 80px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+.stay-detail__image-wrapper {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+}
+
+.stay-detail__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stay-detail__content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 640px;
+}
+
+.stay-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stay-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.stay-detail__action {
+  margin-top: 8px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .stay-detail__main {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .stay-detail__image-wrapper {
+    aspect-ratio: 16 / 9;
+  }
+
+  .page__footer {
+    padding: 24px;
+  }
+}

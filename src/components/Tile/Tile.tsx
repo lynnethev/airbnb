@@ -2,7 +2,7 @@ import { forwardRef, useId, useState } from "react";
 import type { HTMLAttributes, MouseEvent, ReactNode, Ref } from "react";
 import "./Tile.css";
 
-export type TileVariant = "base" | "clickable" | "selectable" | "expandable";
+export type TileVariant = "base" | "clickable" | "selectable" | "expandable" | "property" | "sleepArea";
 
 export interface TileProps extends HTMLAttributes<HTMLElement> {
   /** Figma: Variant */
@@ -19,6 +19,12 @@ export interface TileProps extends HTMLAttributes<HTMLElement> {
   /** Content shown when an expandable tile is opened. */
   details?: ReactNode;
   defaultExpanded?: boolean;
+  /** Icon element shown for property type tiles */
+  icon?: ReactNode;
+  /** Title text (used by property and sleepArea variants) */
+  title?: string;
+  /** Subtitle text (used by sleepArea variant) */
+  subtitle?: string;
   children?: ReactNode;
 }
 
@@ -31,7 +37,7 @@ export interface TileProps extends HTMLAttributes<HTMLElement> {
  *   expandable  a title button (aria-expanded) opens the details
  */
 export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
-  { variant = "base", disabled = false, selected, defaultSelected = false, onSelectedChange, href, details, defaultExpanded = false, className, children, onClick, onKeyDown, ...rest },
+  { variant = "base", disabled = false, selected, defaultSelected = false, onSelectedChange, href, details, defaultExpanded = false, icon, title, subtitle, className, children, onClick, onKeyDown, ...rest },
   ref,
 ) {
   const panelId = useId();
@@ -119,6 +125,19 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
         </button>
         <div id={panelId} className="ds-tile__details" hidden={!expanded}>
           {details}
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === "property" || variant === "sleepArea") {
+    return (
+      <div ref={ref as Ref<HTMLDivElement>} className={classes} data-testid="ds-tile" aria-disabled={disabled || undefined} {...rest}>
+        {icon ? <span className="ds-tile__icon" aria-hidden>{icon}</span> : null}
+        <div className="ds-tile__text">
+          {title ? <span className="ds-tile__title">{title}</span> : null}
+          {subtitle ? <span className="ds-tile__subtitle">{subtitle}</span> : null}
+          {children}
         </div>
       </div>
     );

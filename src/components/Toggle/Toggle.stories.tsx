@@ -11,6 +11,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    docs: { description: { component: "On/off switch. Matches Figma toggle with labels, sizes, and checked/unchecked states." } },
   },
   args: { label: "AI descriptions", size: "md", onClick: fn() },
   argTypes: {
@@ -23,8 +24,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Sm: Story = {
-  args: { size: "sm" },
+export const Default: Story = {
+  args: { label: "Instant Book" },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByTestId("ds-toggle"));
@@ -32,22 +33,41 @@ export const Sm: Story = {
   },
 };
 
-export const Md: Story = {
-  args: { size: "md" },
+export const Sm: Story = {
+  args: { size: "sm", label: "Compact toggle" },
 };
 
-export const Checked: Story = { args: { defaultChecked: true } };
+export const Md: Story = {
+  args: { size: "md", label: "Medium toggle" },
+};
 
-/** Every Figma variant side by side, to compare with Figma — Size. */
+export const Checked: Story = {
+  args: { defaultChecked: true, label: "Notifications on" },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, label: "Unavailable setting" },
+};
+
+export const DisabledChecked: Story = {
+  args: { disabled: true, defaultChecked: true, label: "Locked on" },
+};
+
+export const NoLabel: Story = {
+  args: { "aria-label": "Toggle dark mode" },
+};
+
+/** All states side by side for Figma comparison */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["sm","md"] as const).map((size) => (
-        <div key={size} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <Toggle {...args} size={size} />
-        </div>
-      ))}
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <Toggle label="Off (sm)" size="sm" />
+      <Toggle label="On (sm)" size="sm" defaultChecked />
+      <Toggle label="Off (md)" size="md" />
+      <Toggle label="On (md)" size="md" defaultChecked />
+      <Toggle label="Disabled off" disabled />
+      <Toggle label="Disabled on" disabled defaultChecked />
     </div>
   ),
 };

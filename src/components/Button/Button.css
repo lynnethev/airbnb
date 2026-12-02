@@ -1,4 +1,4 @@
-/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Button — semantic/layout tokens only */
 .ds-button {
   display: inline-flex;
   align-items: center;
@@ -9,16 +9,21 @@
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: var(--text-body-1);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--leading-normal);
   background: var(--color-surface);
   color: var(--color-text);
-  transition: background var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
 }
 
 .ds-button--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  border-color: transparent;
 }
 
 .ds-button--secondary {
@@ -27,24 +32,39 @@
   border-color: var(--color-border);
 }
 
-.ds-button--outline {
-  background: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
-}
-
 .ds-button--tertiary {
   background: transparent;
   border-color: transparent;
   color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--spacing) * 0.5);
+}
+
+.ds-button--outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
 }
 
 .ds-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
 .ds-button--primary:active:not(:disabled) { background: var(--color-primary-active); }
 
-.ds-button--l { min-height: calc(var(--spacing) * 10); }
-.ds-button--m { min-height: calc(var(--spacing) * 8); }
-.ds-button--s { min-height: calc(var(--spacing) * 7); }
+.ds-button--secondary:hover:not(:disabled) { background: var(--color-bg); }
+.ds-button--secondary:active:not(:disabled) { background: var(--color-neutral-02); }
+
+.ds-button--tertiary:hover:not(:disabled) { color: var(--color-text-secondary); }
+.ds-button--tertiary:active:not(:disabled) { color: var(--color-text); }
+
+.ds-button--outline:hover:not(:disabled) { background: var(--color-bg); border-color: var(--color-text); }
+.ds-button--outline:active:not(:disabled) { background: var(--color-neutral-02); }
+
+.ds-button--l { min-height: calc(var(--spacing) * 12); padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5); font-size: var(--text-body-1); }
+.ds-button--m { min-height: calc(var(--spacing) * 10); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4); }
+.ds-button--s { min-height: calc(var(--spacing) * 8); padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3); font-size: var(--text-body-2); }
+
+.ds-button--fullwidth {
+  width: 100%;
+}
 
 .ds-button:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -53,6 +73,24 @@
 
 .ds-button:disabled,
 .ds-button[aria-disabled="true"] {
+  background: var(--color-bg);
   color: var(--color-text-disabled);
+  border-color: transparent;
   cursor: not-allowed;
+}
+
+/* Loading state */
+.ds-button--loading {
+  cursor: wait;
+}
+
+.ds-button__spinner {
+  display: inline-flex;
+  align-items: center;
+  animation: ds-button-spin 0.8s linear infinite;
+}
+
+@keyframes ds-button-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

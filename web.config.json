@@ -1,7 +1,13 @@
 {
-  "schema_version": 1,
-  "entry": null,
-  "title": null,
+  "schema_version": 2,
+  "title": "airbnb",
   "locale": "en",
-  "routes": []
+  "pages": [
+    { "name": "Home", "path": "/", "entry": "my-website/pages/HomePage.tsx", "title": "airbnb" },
+    { "name": "Detail", "path": "/stay", "entry": "my-website/pages/DetailPage.tsx", "title": "Stay Details — airbnb" },
+    { "name": "Booking", "path": "/booking", "entry": "my-website/pages/BookingPage.tsx", "title": "Confirm and Pay — airbnb" },
+    { "name": "Reservations", "path": "/reservations", "entry": "my-website/pages/ReservationsPage.tsx", "title": "Your Reservations — airbnb" },
+    { "name": "About", "path": "/about", "entry": "my-website/pages/AboutPage.tsx", "title": "About — airbnb" },
+    { "name": "Wishlist", "path": "/wishlist", "entry": "my-website/pages/WishlistPage.tsx", "title": "Wishlist — airbnb" }
+  ]
 }

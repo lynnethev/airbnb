@@ -96,3 +96,29 @@
 }
 
 .ds-tabs--sm .ds-tabs__tab { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+
+/* Pill variant — rounded background behind the active tab */
+.ds-tabs--pill .ds-tabs__list {
+  gap: calc(var(--spacing) * 1);
+  border-bottom: 0;
+  background: var(--color-bg);
+  padding: calc(var(--spacing) * 1);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+.ds-tabs--pill .ds-tabs__tab {
+  border-radius: var(--radius-full);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+}
+
+.ds-tabs--pill .ds-tabs__tab[aria-selected="true"] {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-tabs--pill .ds-tabs__tab:hover:not(:disabled):not([aria-selected="true"]) {
+  background: var(--color-neutral-02);
+}

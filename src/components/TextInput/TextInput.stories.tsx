@@ -11,6 +11,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    docs: { description: { component: "Single-line text input. Matches Figma input states: Default, Hover, Focus, Filled, Disabled, and Invalid." } },
   },
   args: { label: "Token name", placeholder: "e.g. color-primary", helperText: "Use kebab-case", size: "md", invalid: false },
   argTypes: {
@@ -24,12 +25,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Sm: Story = {
-  args: { size: "sm" },
+export const Default: Story = {
+  args: { placeholder: "Enter a value" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-textinput")).toBeInTheDocument();
   },
+};
+
+export const Sm: Story = {
+  args: { size: "sm" },
 };
 
 export const Md: Story = {
@@ -40,7 +45,34 @@ export const Lg: Story = {
   args: { size: "lg" },
 };
 
-export const Invalid: Story = { args: { invalid: true } };
+export const Filled: Story = {
+  args: { defaultValue: "color-primary-02", label: "Token name" },
+};
+
+export const Invalid: Story = {
+  args: { invalid: true, helperText: "Token name is required", defaultValue: "" },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, placeholder: "Cannot edit" },
+};
+
+export const WithHelperText: Story = {
+  args: { helperText: "Must be lowercase with hyphens" },
+};
+
+/** All states side by side for Figma comparison */
+export const States: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 20, width: 320 }}>
+      <TextInput label="Default" placeholder="Type something…" />
+      <TextInput label="Filled" defaultValue="color-primary-02" />
+      <TextInput label="Invalid" invalid helperText="This field is required" />
+      <TextInput label="Disabled" disabled placeholder="Cannot edit" />
+    </div>
+  ),
+};
 
 /** Every Figma variant side by side, to compare with Figma — Size. */
 export const Matrix: Story = {

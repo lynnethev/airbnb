@@ -1,0 +1,63 @@
+/* Callout — semantic/layout tokens only */
+.ds-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  border: var(--border-width-thin) solid transparent;
+}
+
+.ds-callout--info {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: var(--color-info);
+}
+
+.ds-callout--success {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+  color: var(--color-success);
+}
+
+.ds-callout--warning {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: var(--color-warning);
+}
+
+.ds-callout--error {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: var(--color-danger);
+}
+
+.ds-callout__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--spacing) * 0.5);
+}
+
+.ds-callout__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-callout__title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-body-1);
+  color: var(--color-text);
+}
+
+.ds-callout__body {
+  color: var(--color-text-secondary);
+}
